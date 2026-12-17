@@ -19,6 +19,12 @@ A tiny macOS menu bar app that keeps your Mac awake and your status "active" by 
 - macOS 14 or later
 - Xcode Command Line Tools (`xcode-select --install`) for `swiftc`
 
+## Download
+
+Grab `Jiggler.zip` from the [latest release](https://github.com/jswale/mouse-jiggler/releases/latest), unzip it and move `Jiggler.app` to `/Applications`.
+
+The app is not notarized by Apple, so macOS blocks the first launch. Right-click the app and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Jiggler.app`.
+
 ## Build and install
 
 ```sh
@@ -27,7 +33,7 @@ cp -r Jiggler.app /Applications
 open /Applications/Jiggler.app
 ```
 
-`build.sh` compiles the Swift files, turns `mouse.svg` into the app icon, writes `Info.plist` and code-signs the bundle.
+`build.sh` compiles the Swift files into a universal binary (Apple Silicon + Intel), turns `mouse.svg` into the app icon, writes `Info.plist` and code-signs the bundle.
 
 ### Accessibility permission
 

@@ -6,7 +6,12 @@ cd "$(dirname "$0")"
 APP=Jiggler.app/Contents
 rm -rf Jiggler.app
 mkdir -p $APP/MacOS $APP/Resources
-swiftc -O -o $APP/MacOS/Jiggler *.swift
+# Universal binary: one slice per architecture, merged with lipo.
+for arch in arm64 x86_64; do
+  swiftc -O -target $arch-apple-macos14 -o $APP/MacOS/Jiggler-$arch *.swift
+done
+lipo -create -output $APP/MacOS/Jiggler $APP/MacOS/Jiggler-arm64 $APP/MacOS/Jiggler-x86_64
+rm $APP/MacOS/Jiggler-arm64 $APP/MacOS/Jiggler-x86_64
 ICON=""
 if [ -f mouse.svg ]; then
   cp mouse.svg $APP/Resources/
